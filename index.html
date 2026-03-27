@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexander Trujillo – Soluciones de Software a la Medida</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #08090a; --bg2: #101214; --bg3: #181b1e;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+    --text: #eaeaea; --text2: #888; --text3: #444;
+    --accent: #7c6fe0; --accent2: #5d52b8;
+    --green: #1d9e75;
+    --tag-bg: rgba(124,111,224,0.1); --tag-border: rgba(124,111,224,0.22); --tag-text: #b0a5f8;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,9,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: 0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  #hero { padding: 150px 0 100px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.2); padding: 5px 12px; border-radius: 20px; margin-bottom: 2rem; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 17px; color: var(--text2); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text2); border: 1px solid var(--border2); padding: 11px 22px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+  /* TRUST BAR */
+  .trust-bar { padding: 40px 0; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+  .trust-item { display: flex; align-items: center; gap: 10px; }
+  .trust-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--bg3); }
+  .trust-text { font-size: 13px; color: var(--text2); }
+  .trust-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
+
+  /* SECTION */
+  section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  .section-label { font-size: 11px; letter-spacing: 0.12em; color: var(--text3); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .section-title { font-size: 1.7rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: -0.015em; }
+  .section-desc { font-size: 15px; color: var(--text2); max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+
+  /* SERVICIOS */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .service-card { background: var(--bg2); padding: 1.75rem; transition: background 0.2s; }
+  .service-card:hover { background: var(--bg3); }
+  .service-num { font-size: 11px; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 1rem; }
+  .service-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .ic-purple { background: rgba(124,111,224,0.12); }
+  .ic-green  { background: rgba(29,158,117,0.12); }
+  .ic-blue   { background: rgba(55,138,221,0.12); }
+  .service-name { font-size: 15px; font-weight: 500; margin-bottom: 0.6rem; }
+  .service-desc { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 1rem; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag { font-size: 11px; color: var(--text2); background: var(--bg); border: 1px solid var(--border); padding: 3px 8px; border-radius: 4px; }
+
+  /* PROCESO */
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-size: 12px; font-weight: 500; color: var(--accent); min-width: 28px; padding-top: 3px; }
+  .step-content h4 { font-size: 15px; font-weight: 500; margin-bottom: 0.3rem; }
+  .step-content p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* POR QUÉ YO */
+  .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .reason-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .reason-card:hover { background: var(--bg3); border-color: var(--border2); }
+  .reason-title { font-size: 14px; font-weight: 500; margin-bottom: 0.4rem; }
+  .reason-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* CTA FINAL */
+  #contacto { border-bottom: none; text-align: center; padding: 100px 0; }
+  .cta-box { max-width: 540px; margin: 0 auto; }
+  .cta-box h2 { font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .cta-box p { font-size: 15px; color: var(--text2); margin-bottom: 2rem; line-height: 1.7; }
+  .cta-email { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; padding: 13px 28px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .cta-email:hover { background: var(--accent2); transform: translateY(-2px); }
+  .cta-note { font-size: 12px; color: var(--text3); margin-top: 1rem; }
+
+  footer { padding: 2rem 0; text-align: center; font-size: 12px; color: var(--text3); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Alexander <span>Trujillo</span></span>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo trabajo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="badge"><span class="badge-dot"></span>Disponible para nuevos proyectos</div>
+    <h1>Soluciones de software<br><em>hechas para tu negocio</em></h1>
+    <p class="hero-sub">Diseño, desarrollo y mantengo sistemas completos a la medida — desde la arquitectura hasta el soporte continuo. Para startups y empresas que necesitan tecnología que realmente funcione.</p>
+    <div class="hero-actions">
+      <a href="mailto:alexander_trujillo@outlook.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Hablemos de tu proyecto
+      </a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c6fe0" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="trust-text"><strong>Full Stack JS</strong>Frontend y backend</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="trust-text"><strong>DevOps & SRE</strong>Infraestructura robusta</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#378add" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </div>
+      <div class="trust-text"><strong>Cloud Architect</strong>AWS · GCP · Azure</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b0a5f8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="trust-text"><strong>Soporte continuo</strong>Post-entrega incluido</div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <p class="section-label">Servicios</p>
+    <h2 class="section-title">¿En qué te puedo ayudar?</h2>
+    <p class="section-desc">Trabajo con empresas que necesitan soluciones tecnológicas reales, no genéricas. Cada proyecto es diseñado desde cero según tus procesos y objetivos.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <p class="service-num">01</p>
+        <div class="service-icon ic-purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a99ef5" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <p class="service-name">Sistemas a la medida</p>
+        <p class="service-desc">Desarrollo sistemas completos adaptados a los procesos de tu empresa: ERPs, CRMs, portales internos, dashboards operativos y más.</p>
+        <div class="service-tags">
+          <span class="stag">React / Next.js</span><span class="stag">Node.js</span><span class="stag">TypeScript</span><span class="stag">PostgreSQL</span><span class="stag">APIs REST</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <p class="service-num">02</p>
+        <div class="service-icon ic-green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dcaa5" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <p class="service-name">Infraestructura & DevOps</p>
+        <p class="service-desc">Diseño y automatizo la infraestructura cloud de tu aplicación: entornos escalables, pipelines CI/CD, monitoreo y alta disponibilidad.</p>
+        <div class="service-tags">
+          <span class="stag">AWS / GCP</span><span class="stag">Docker</span><span class="stag">Kubernetes</span><span class="stag">Terraform</span><span class="stag">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <p class="service-num">03</p>
+        <div class="service-icon ic-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#85b7eb" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="service-name">Soporte & mantenimiento</p>
+        <p class="service-desc">No entrego y desaparezco. Ofrezco soporte continuo, actualizaciones, corrección de errores y evolución del sistema conforme crecés.</p>
+        <div class="service-tags">
+          <span class="stag">SLA definido</span><span class="stag">Monitoreo</span><span class="stag">Parches</span><span class="stag">Mejoras iterativas</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <p class="section-label">Cómo trabajo</p>
+    <h2 class="section-title">Un proceso claro de inicio a fin</h2>
+    <p class="section-desc">Sin sorpresas. Sabés en todo momento en qué etapa estamos y qué viene después.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <h4>Entendemos tu negocio</h4>
+          <p>Antes de escribir una sola línea de código, me tomo el tiempo de entender tu operación, tus dolores y lo que realmente necesitás resolver.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <h4>Propuesta técnica y presupuesto</h4>
+          <p>Te presento una propuesta con alcance, tecnologías, tiempos estimados y costo. Sin letra chica.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <h4>Desarrollo por etapas</h4>
+          <p>Trabajo en ciclos cortos con entregas parciales, para que puedas ver el progreso y hacer ajustes antes de que sea tarde.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <h4>Entrega, capacitación y soporte</h4>
+          <p>Te entrego el sistema funcionando, capacito a tu equipo y quedo disponible para el soporte continuo que necesites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ YO -->
+  <section id="por-que">
+    <p class="section-label">Por qué trabajar conmigo</p>
+    <h2 class="section-title">Lo que me diferencia</h2>
+    <p class="section-desc">No soy una agencia con 20 personas en el medio. Tratás directamente con quien hace el trabajo.</p>
+
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <p class="reason-title">Trato directo</p>
+        <p class="reason-text">Hablás conmigo desde el día uno. Sin intermediarios, sin malentendidos, sin teléfono descompuesto.</p>
+      </div>
+      <div class="reason-card">
+        <p class="reason-title">Stack moderno y probado</p>
+        <p class="reason-text">Uso tecnologías actuales con soporte a largo plazo, no frameworks de moda que nadie va a poder mantener después.</p>
+      </div>
+      <div class="reason-card">
+        <p class="reason-title">Visión completa del sistema</p>
+        <p class="reason-text">Conozco tanto el frontend como el backend y la infraestructura, lo que me permite tomar mejores decisiones de arquitectura.</p>
+      </div>
+      <div class="reason-card">
+        <p class="reason-title">Código que podés mantener</p>
+        <p class="reason-text">Escribo código documentado y limpio. Si el día de mañana necesitás otro desarrollador, no va a salir corriendo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contacto">
+    <div class="cta-box">
+      <h2>¿Tenés un proyecto en mente?</h2>
+      <p>Contame qué necesitás, aunque sea una idea general. Te respondo en menos de 24 horas con mis primeras impresiones, sin costo ni compromiso.</p>
+      <a href="mailto:alexander_trujillo@outlook.com?subject=Consulta%20sobre%20proyecto" class="cta-email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        alexander_trujillo@outlook.com
+      </a>
+      <p class="cta-note">También podés escribirme al +502 4206 6076</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Alexander Trujillo · Soluciones de software a la medida · Guatemala</p>
+  </footer>
+
+</div>
+</body>
+</html>
